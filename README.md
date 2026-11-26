@@ -1,5 +1,7 @@
 # 🪐 Orbita AI — сайт нейросети
 
+[![Deploy to Render](https://img.shields.io/badge/Deploy%20to%20Render-4646FF?style=for-the-badge&logo=render)](https://dashboard.render.com/blueprint/new?repo=https://github.com/arhangel3/Orbita-ai)
+
 Отдельный сайт с работающим чатом-нейросетью. **Полностью бесплатно, без API-ключей, без установки на компьютер пользователя.**
 
 Стек: чистый Python 3.9+ (стандартная библиотека) + HTML/CSS/JS. Зависимостей нет.

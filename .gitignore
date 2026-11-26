@@ -1,0 +1,12 @@
+# Секреты и локальные файлы
+.env
+server.log
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# ОС
+.DS_Store
+Thumbs.db

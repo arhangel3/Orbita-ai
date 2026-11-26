@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Orbita AI — рекламные баннеры</title>
+<style>
+  body { background:#1a1a2e; font-family:Arial,sans-serif; display:flex; flex-direction:column; align-items:center; gap:40px; padding:40px; }
+  .banner { overflow:hidden; position:relative; background:#060a18; color:#e2e8f0; }
+  .banner .planet { position:absolute; right:-10px; top:-10px; width:70px; height:70px; border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, #FFB76E, #E8650A); box-shadow:0 0 30px rgba(255,138,42,.4); }
+  .banner .planet::after { content:''; position:absolute; inset:-14px; border:2px solid #FF8A2A; border-radius:50%;
+    transform:rotateX(70deg) rotate(-15deg); opacity:.6; }
+  .banner .title { font-weight:800; line-height:1.15; }
+  .banner .accent { color:#ff8a2a; }
+  .banner .cta { display:inline-block; background:linear-gradient(135deg,#ff8a2a,#ff6a00); color:#000;
+    font-weight:700; border-radius:6px; }
+  .label { color:#888; font-size:13px; margin-bottom:8px; }
+
+  /* 728x90 — горизонтальный баннер РСЯ */
+  .b728 { width:728px; height:90px; padding:0 90px 0 24px; display:flex; flex-direction:column; justify-content:center; }
+  .b728 .title { font-size:21px; }
+  .b728 .sub { font-size:13px; color:#94a3b8; margin:2px 0 6px; }
+  .b728 .cta { font-size:12px; padding:4px 12px; width:max-content; }
+
+  /* 300x250 — квадрат */
+  .b300 { width:300px; height:250px; padding:20px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .b300 .planet { width:56px; height:56px; position:static; margin-bottom:auto; }
+  .b300 .planet::after { inset:-11px; }
+  .b300 .title { font-size:22px; margin-bottom:6px; }
+  .b300 .sub { font-size:13px; color:#94a3b8; margin-bottom:14px; }
+  .b300 .cta { font-size:13px; padding:8px 16px; width:max-content; }
+
+  /* 336x280 — большой квадрат */
+  .b336 { width:336px; height:280px; padding:22px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .b336 .planet { width:60px; height:60px; position:static; margin-bottom:auto; }
+  .b336 .planet::after { inset:-12px; }
+  .b336 .title { font-size:24px; margin-bottom:6px; }
+  .b336 .sub { font-size:14px; color:#94a3b8; margin-bottom:16px; }
+  .b336 .cta { font-size:14px; padding:9px 18px; width:max-content; }
+
+  /* 970x250 — широкий */
+  .b970 { width:970px; height:250px; padding:0 160px 0 36px; display:flex; flex-direction:column; justify-content:center; }
+  .b970 .planet { width:110px; height:110px; right:30px; top:50%; transform:translateY(-50%); }
+  .b970 .planet::after { inset:-22px; }
+  .b970 .title { font-size:34px; }
+  .b970 .sub { font-size:16px; color:#94a3b8; margin:6px 0 14px; }
+  .b970 .cta { font-size:15px; padding:10px 22px; width:max-content; }
+
+  /* 1080x1080 — пост VK/Telegram */
+  .b1080 { width:540px; height:540px; padding:36px; display:flex; flex-direction:column; justify-content:flex-end; border-radius:16px; }
+  .b1080 .planet { width:130px; height:130px; position:static; margin-bottom:auto; }
+  .b1080 .planet::after { inset:-26px; border-width:3px; }
+  .b1080 .title { font-size:42px; }
+  .b1080 .sub { font-size:18px; color:#94a3b8; margin:10px 0 22px; }
+  .b1080 .cta { font-size:18px; padding:12px 26px; width:max-content; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="label">728×90 — Яндекс РСЯ, шапка сайтов</div>
+    <div class="banner b728">
+      <div class="planet"></div>
+      <div class="title">Orbita AI — нейросеть <span class="accent">онлайн</span></div>
+      <div class="sub">Код, тексты, идеи за секунды. Без регистрации.</div>
+      <span class="cta">Попробовать бесплатно →</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="label">300×250 — квадрат РСЯ / VK</div>
+    <div class="banner b300">
+      <div class="planet"></div>
+      <div class="title">Спроси <span class="accent">нейросеть</span></div>
+      <div class="sub">Без регистрации и ключей. Переписки не хранятся.</div>
+      <span class="cta">Начать чат →</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="label">336×280 — большой квадрат</div>
+    <div class="banner b336">
+      <div class="planet"></div>
+      <div class="title">Твой ИИ-помощник <span class="accent">на орбите</span></div>
+      <div class="sub">GPT-4o, Claude, Ollama — в одном браузере.</div>
+      <span class="cta">Бесплатно →</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="label">970×250 — широкий баннер</div>
+    <div class="banner b970">
+      <div class="planet"></div>
+      <div class="title">Orbita AI — <span class="accent">умная нейросеть</span> в браузере</div>
+      <div class="sub">Пишет код, создаёт тексты, объясняет сложное. Мгновенно.</div>
+      <span class="cta">Попробовать →</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="label">1080×1080 — пост VK / Telegram (масштаб 50%)</div>
+    <div class="banner b1080">
+      <div class="planet"></div>
+      <div class="title">Нейросеть,<br>которая <span class="accent">не следит</span> за тобой</div>
+      <div class="sub">Без регистрации. Открыл сайт — и сразу общаешься.</div>
+      <span class="cta">orbita-ai.ru →</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -842,7 +842,8 @@ dialog::backdrop{background:rgba(3,6,15,.7);backdrop-filter:blur(3px)}
     js_fetch: 'async function loadData(url) {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error("Ошибка запроса: " + response.status);\n  return response.json();\n}',
     js_greet: 'function greet(name) {\n  return `Привет, ${name}!`;\n}\nconsole.log(greet("Орбита"));',
     html_page: '<!doctype html>\n<html lang="ru">\n<head>\n  <meta charset="utf-8">\n  <title>Моя страница</title>\n</head>\n<body>\n  <h1>Привет!</h1>\n  <p>Это моя первая страница.</p>\n</body>\n</html>',
-    sql_select: 'SELECT name, email\nFROM users\nWHERE active = 1\nORDER BY name;'
+    sql_select: 'SELECT name, email\nFROM users\nWHERE active = 1\nORDER BY name;',
+    monopoly_py: 'import random\n\nBOARD = [\n    ("Старт", 0, 0),\n    ("Ларёк", 60, 10),\n    ("Ларёк", 60, 10),\n    ("Шанс", 0, 0),\n    ("Кафе", 100, 20),\n    ("Кафе", 100, 20),\n    ("Отдых", 0, 0),\n    ("Магазин", 140, 30),\n    ("Магазин", 140, 30),\n    ("Шанс", 0, 0),\n    ("Завод", 180, 40),\n    ("Отель", 220, 50),\n]\n\ndef game():\n    player = {"money": 500, "pos": 0, "owned": set()}\n    for turn in range(1, 21):\n        input("Нажмите Enter, чтобы бросить кубик... ")\n        step = random.randint(1, 6)\n        player["pos"] = (player["pos"] + step) % len(BOARD)\n        name, price, rent = BOARD[player["pos"]]\n        print(f"Ход {turn}: выпало {step}. Вы на клетке «{name}».")\n        if price == 0:\n            print("Ничего не происходит.")\n        elif player["pos"] in player["owned"]:\n            player["money"] += rent\n            print("Ваша клетка приносит аренду:", rent)\n        elif player["money"] >= price:\n            answer = input(f"Купить «{name}» за {price}? (да/нет): ").strip().lower()\n            if answer in ("да", "д", "yes", "y"):\n                player["money"] -= price\n                player["owned"].add(player["pos"])\n                print("Куплено! Деньги:", player["money"])\n    print("Итог: денег", player["money"], "клеток", len(player["owned"]))\n\nif __name__ == "__main__":\n    game()'
   };
 
   function calc(expr){
@@ -907,6 +908,9 @@ dialog::backdrop{background:rgba(3,6,15,.7);backdrop-filter:blur(3px)}
 
   function codeAnswer(q){
     var t = q.toLowerCase();
+    if (/монопол/.test(t)) {
+      return 'Полноценную «Монополию» с графикой и соперниками одним сообщением не сделать, но вот рабочая основа — консольная игра на Python: кубик, клетки, покупка и аренда.\n\n```python\n' + CODE_SAMPLES.monopoly_py + '\n```\n\nСохраните как monopoly.py и запустите: python monopoly.py. Дальше можно добавить второго игрока и больше клеток.';
+    }
     if (/html|веб-страниц|сайт/.test(t)) {
       return 'Вот заготовка HTML-страницы:\n\n```html\n' + CODE_SAMPLES.html_page + '\n```\nСохраните её как index.html и откройте в браузере — получится простая страница.';
     }

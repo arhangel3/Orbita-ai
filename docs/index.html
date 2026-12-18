@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орбита AI — нейросеть-ассистент для ПК и телефона</title>
+<meta name="description" content="Орбита AI — бесплатный ассистент с чатом, навыками, агентом для ПК и подпиской Pro. Работает офлайн по базовым навыкам и подключает сильные модели по API-ключу.">
+<meta name="theme-color" content="#080c1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d142c%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2232%22%20rx%3D%2226%22%20ry%3D%2211%22%20fill%3D%22none%22%20stroke%3D%22%237c9bff%22%20stroke-width%3D%223%22%20transform%3D%22rotate(-24%2032%2032)%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%23ffb45e%22%2F%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2221%22%20r%3D%223%22%20fill%3D%22%23ffb45e%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#080c1a; --panel:#0f1730; --panel-2:#141e3d; --line:#243256;
+  --text:#eaf0ff; --muted:#94a3c7; --accent:#7c9bff; --accent-2:#ffb45e;
+  --ok:#4fd1a1; --danger:#ff7a7a;
+  --radius:14px;
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 600px at 80% -10%, rgba(124,155,255,.22), transparent 60%),
+    radial-gradient(800px 500px at -10% 20%, rgba(255,180,94,.12), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height:1.5;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;
+  padding:12px 22px;background:rgba(8,12,26,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;font-size:18px;letter-spacing:.2px;white-space:nowrap}
+.brand-mark{width:30px;height:30px;flex:0 0 30px}
+.top-nav{display:flex;gap:18px;margin-left:18px;flex:1}
+.top-nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.top-nav a:hover,.top-nav a:focus-visible{color:var(--text)}
+.top-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.plan-badge{
+  font-size:12px;font-weight:700;letter-spacing:.4px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+}
+.plan-badge.pro{color:#1b1300;background:linear-gradient(135deg,var(--accent-2),#ffd58f);border-color:transparent}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 16px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel-2);color:var(--text);text-decoration:none;font-size:14px;font-weight:600;
+  transition:transform .12s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover{background:#1b2850;border-color:#34487e}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{background:linear-gradient(135deg,#7c9bff,#5b7cf0);border-color:transparent;color:#050a18}
+.btn-primary:hover{background:linear-gradient(135deg,#8fa9ff,#6a88f5)}
+.btn-gold{background:linear-gradient(135deg,var(--accent-2),#ffd58f);border-color:transparent;color:#1b1300}
+.btn-gold:hover{background:linear-gradient(135deg,#ffc175,#ffe0a8)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn-block{width:100%}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+/* Landing */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;padding:64px 0 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent-2);border:1px solid rgba(255,180,94,.35);background:rgba(255,180,94,.08);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;margin:0 0 16px;letter-spacing:-.02em;font-weight:800}
+h1 .accent{background:linear-gradient(120deg,#9db4ff,#ffb45e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(16px,1.5vw,19px);max-width:56ch;margin:0 0 26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:14px}
+.hero-facts span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+
+.orbit-stage{position:relative;aspect-ratio:1/1;max-width:440px;margin:0 auto;width:100%}
+.orbit-stage svg{width:100%;height:100%;overflow:visible}
+.orbit-spin{transform-origin:200px 200px;animation:spin 26s linear infinite}
+.orbit-spin.rev{animation-duration:38s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.orbit-spin{animation:none}}
+.stage-card{
+  position:absolute;background:rgba(15,23,48,.92);border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:220px;
+}
+.stage-card b{display:block;font-size:13px;color:var(--text)}
+.stage-card span{color:var(--muted);font-size:12px}
+.stage-card.c1{left:5%;top:4%}
+.stage-card.c2{right:0;top:54%}
+.stage-card.c3{left:2%;bottom:3%}
+
+.section{padding:46px 0}
+.section-head{max-width:720px;margin-bottom:26px}
+.section-head h2{font-size:clamp(24px,3vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+.section-head p{color:var(--muted);margin:0}
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:14px}
+.feat .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(124,155,255,.14);color:var(--accent);margin-bottom:12px;font-weight:700}
+
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.price.pro{border-color:rgba(255,180,94,.55);background:linear-gradient(180deg,rgba(255,180,94,.08),var(--panel) 55%)}
+.price .name{font-weight:700;font-size:18px;margin:0 0 4px}
+.price .cost{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.price .cost small{font-size:14px;font-weight:600;color:var(--muted)}
+.price ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:9px;font-size:14px;color:var(--text)}
+.price li{display:flex;gap:9px;align-items:flex-start}
+.price li::before{content:"✓";color:var(--ok);font-weight:700;flex:0 0 auto}
+.price li.off{color:var(--muted)}
+.price li.off::before{content:"—";color:var(--muted)}
+.price .btn{margin-top:auto}
+.note{font-size:12.5px;color:var(--muted)}
+
+.dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dl-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
+.dl-card h3{margin:0;font-size:17px}
+.dl-card p{margin:0;color:var(--muted);font-size:14px}
+.dl-card .btn{margin-top:auto}
+.dl-main{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+details.how{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+details.how summary{cursor:pointer;font-weight:600}
+details.how ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+details.how li{margin-bottom:6px}
+
+footer.site{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:13px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* App */
+#view-app{padding:18px 22px 28px;max-width:1320px;margin:0 auto}
+.app-shell{display:grid;grid-template-columns:264px minmax(0,1fr);gap:16px;min-height:calc(100vh - 110px)}
+.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sidebar-title{font-weight:700;font-size:15px}
+.sidebar-close{display:none}
+.chat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;max-height:46vh}
+.chat-item{display:flex;align-items:center;gap:6px;border-radius:9px;border:1px solid transparent;padding:2px 4px 2px 2px}
+.chat-item.active{background:var(--panel-2);border-color:var(--line)}
+.chat-open{flex:1;min-width:0;text-align:left;background:none;border:0;padding:8px 8px;border-radius:8px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-open:hover{background:rgba(124,155,255,.1)}
+.chat-del{background:none;border:0;color:var(--muted);padding:6px 8px;border-radius:7px;font-size:15px;line-height:1}
+.chat-del:hover{color:var(--danger);background:rgba(255,122,122,.1)}
+.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;font-size:12.5px;color:var(--muted)}
+.sidebar-foot .usage-bar{height:6px;background:var(--panel-2);border-radius:99px;overflow:hidden}
+.sidebar-foot .usage-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s ease}
+
+.workspace{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.ws-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.menu-btn{display:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab-btn{background:none;border:1px solid transparent;padding:8px 13px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.tab-btn:hover{color:var(--text);background:rgba(124,155,255,.08)}
+.tab-btn[aria-selected="true"]{color:var(--text);background:var(--panel-2);border-color:var(--line)}
+.tabpanel{padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px;flex:1}
+
+.chat-scroll{flex:1;min-height:380px;max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px 8px}
+.msg{display:flex;gap:10px;max-width:88%}
+.msg.user{margin-left:auto;flex-direction:row-reverse}
+.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:linear-gradient(135deg,#7c9bff,#5b7cf0);color:#050a18}
+.msg.user .avatar{background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
+.bubble{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14.5px;white-space:pre-wrap;word-break:break-word;min-width:0}
+.msg.user .bubble{background:linear-gradient(135deg,rgba(124,155,255,.22),rgba(124,155,255,.12));border-color:rgba(124,155,255,.35)}
+.bubble code{font-family:Consolas,"Courier New",monospace;font-size:13px}
+.bubble pre{margin:8px 0 4px;background:#0a1024;border:1px solid var(--line);border-radius:9px;padding:10px 12px;overflow-x:auto;white-space:pre}
+.bubble .meta{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);white-space:normal}
+.empty{color:var(--muted);text-align:center;margin:auto;padding:24px 10px;max-width:520px}
+.empty h3{color:var(--text);margin:0 0 6px;font-size:18px}
+.empty p{margin:0 0 14px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--text)}
+.chip:hover{border-color:var(--accent);background:#1b2850}
+
+.composer{display:flex;gap:10px;align-items:flex-end;border-top:1px solid var(--line);padding-top:12px}
+.composer textarea{
+  flex:1;min-width:0;resize:none;min-height:46px;max-height:160px;background:var(--bg);
+  border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:var(--text);font:inherit;font-size:14.5px;
+}
+.composer textarea::placeholder{color:#6f7da3}
+.composer .btn{height:46px}
+
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skill{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.skill h3{margin:0;font-size:16px}
+.skill p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.skill .btn{align-self:flex-start;margin-top:6px}
+
+.agent-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.agent-row b{display:block;font-size:14.5px}
+.agent-row span{color:var(--muted);font-size:13px}
+.agent-log{background:#0a1024;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;min-height:130px;max-height:230px;overflow-y:auto;white-space:pre-wrap;color:#c7d3f5}
+.agent-steps{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.agent-steps li{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted)}
+.agent-steps li .st{width:16px;text-align:center}
+.agent-steps li.done{color:var(--ok)}
+.agent-steps li.run{color:var(--accent-2)}
+.file-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel-2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.file-box input[type=file]{max-width:100%;color:var(--muted);font-size:13px}
+
+.sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sub-card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
+.sub-card.current{border-color:var(--accent)}
+.sub-card.pro{border-color:rgba(255,180,94,.55)}
+.sub-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(124,155,255,.16);color:var(--accent);margin-bottom:8px}
+.sub-card.pro .tag{background:rgba(255,180,94,.16);color:var(--accent-2)}
+.sub-card h3{margin:0;font-size:18px}
+.sub-card .cost{font-size:28px;font-weight:800;margin:6px 0}
+.sub-card .cost small{font-size:13px;color:var(--muted);font-weight:600}
+.sub-card ul{list-style:none;padding:0;margin:6px 0 16px;display:grid;gap:7px;font-size:13.5px}
+.sub-card li::before{content:"✓ ";color:var(--ok)}
+.sub-card .btn{margin-top:auto}
+
+.form-grid{display:grid;gap:12px;max-width:640px}
+.field{display:grid;gap:5px;font-size:13.5px}
+.field span{color:var(--muted)}
+.field input,.field select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;font-size:14px;width:100%}
+.field small{color:var(--muted);font-size:12px}
+.row-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.panel-title{margin:0;font-size:18px}
+.panel-sub{margin:0;color:var(--muted);font-size:13.5px}
+
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);padding:0;max-width:min(460px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(3,6,15,.7);backdrop-filter:blur(3px)}
+.dialog-body{padding:22px}
+.dialog-body h3{margin:0 0 8px;font-size:20px}
+.dialog-body p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+#toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:60;
+  background:#18234a;border:1px solid #34487e;color:var(--text);padding:10px 16px;border-radius:10px;
+  font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;max-width:calc(100vw - 32px);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width: 980px){
+  .hero{grid-template-columns:1fr;padding-top:40px}
+  .orbit-stage{max-width:360px}
+  .feat-grid,.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top-nav{display:none}
+}
+@media (max-width: 820px){
+  #view-app{padding:12px}
+  .app-shell{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;left:12px;top:70px;bottom:12px;width:min(290px,calc(100vw - 24px));z-index:40;
+    transform:translateX(calc(-100% - 24px));transition:transform .2s ease;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-close{display:inline-flex}
+  .menu-btn{display:inline-flex}
+  .tabpanel{padding:12px}
+}
+@media (max-width: 640px){
+  .topbar{padding:10px 14px;gap:8px}
+  .wrap{padding:0 16px}
+  .feat-grid,.dl-grid,.price-grid,.skills-grid,.sub-grid{grid-template-columns:1fr}
+  .agent-row{grid-template-columns:1fr}
+  .stage-card.c1{left:0}
+  .stage-card.c2{right:0}
+  .msg{max-width:94%}
+  .composer{flex-wrap:nowrap}
+  .top-actions .plan-badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home" id="brandLink" aria-label="Орбита AI — на главную">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ea8ff"/><stop offset="1" stop-color="#ffb45e"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="11" fill="url(#g1)"/>
+      <ellipse cx="32" cy="32" rx="28" ry="12" fill="none" stroke="#7c9bff" stroke-width="2.4" transform="rotate(-24 32 32)"/>
+      <circle cx="53" cy="22" r="3.2" fill="#ffb45e"/>
+    </svg>
+    Орбита AI
+  </a>
+  <nav class="top-nav" aria-label="Разделы сайта">
+    <a href="#features" data-landing-link>Возможности</a>
+    <a href="#pricing" data-landing-link>Тарифы</a>
+    <a href="#download" data-landing-link>Скачать</a>
+  </nav>
+  <div class="top-actions">
+    <span class="plan-badge" id="planBadge">Бесплатно</span>
+    <button class="btn btn-primary btn-sm" id="openAppBtn" type="button">Открыть приложение</button>
+  </div>
+</header>
+
+<main>
+  <!-- ЛЕНДИНГ -->
+  <section id="view-landing" class="view">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Бесплатно · без ключей · для ПК и телефона</span>
+          <h1>Нейросеть, которая <span class="accent">работает с вашим компьютером</span></h1>
+          <p class="lead">Орбита AI — ассистент с чатом, навыками и агентом для ПК. Бесплатно и без ключей: приложение пробует ответить через публичную онлайн-модель, а если сервис недоступен — отвечает встроенное офлайн-ядро: счёт, планы, выжимка текста, заготовки кода.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="heroOpenBtn" type="button">Открыть приложение</button>
+            <a class="btn btn-ghost" href="#download" data-landing-link>Скачать приложение</a>
+          </div>
+          <div class="hero-facts">
+            <span><i class="dot"></i>0 ₽ навсегда</span>
+            <span><i class="dot"></i>Без ключей и регистрации</span>
+            <span><i class="dot"></i>Офлайн-ядро в запасе</span>
+          </div>
+        </div>
+        <div class="orbit-stage" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <defs>
+              <radialGradient id="core" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ffe4b8"/><stop offset=".55" stop-color="#ffb45e"/><stop offset="1" stop-color="#7c9bff"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#243256" stroke-width="1.5"/>
+            <g class="orbit-spin">
+              <ellipse cx="200" cy="200" rx="176" ry="64" fill="none" stroke="#7c9bff" stroke-opacity=".65" stroke-width="2" transform="rotate(-20 200 200)"/>
+              <circle cx="365" cy="146" r="8" fill="#7c9bff"/>
+            </g>
+            <g class="orbit-spin rev">
+              <ellipse cx="200" cy="200" rx="140" ry="100" fill="none" stroke="#ffb45e" stroke-opacity=".45" stroke-width="1.6" transform="rotate(34 200 200)"/>
+              <circle cx="78" cy="286" r="6" fill="#ffb45e"/>
+            </g>
+            <circle cx="200" cy="200" r="62" fill="url(#core)" opacity=".95"/>
+            <circle cx="200" cy="200" r="62" fill="none" stroke="#0b1226" stroke-width="2"/>
+            <text x="200" y="208" text-anchor="middle" font-size="22" font-weight="800" fill="#0b1226" font-family="Segoe UI, sans-serif">AI</text>
+          </svg>
+          <div class="stage-card c1"><b>Чат и навыки</b><span>объяснит, посчитает, напишет код</span></div>
+          <div class="stage-card c2"><b>Агент для ПК</b><span>пошаговые задачи в приложении</span></div>
+          <div class="stage-card c3"><b>Файлы с диска</b><span>разберёт текст и сделает выжимку</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap section" id="features">
+      <div class="section-head">
+        <h2>Что умеет Орбита AI</h2>
+        <p>Всё работает прямо в браузере и устанавливается как приложение на ПК и телефон. Без регистрации, ключей и платных тарифов.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat"><div class="ico">Ч</div><h3>Чат без лишнего</h3><p>Несколько диалогов, история по каждой теме, быстрые подсказки и понятные ответы.</p></div>
+        <div class="feat"><div class="ico">∑</div><h3>Считает примеры</h3><p>Арифметика, скобки, степени и проценты — ответ мгновенно, без интернета.</p></div>
+        <div class="feat"><div class="ico">&lt;/&gt;</div><h3>Пишет код</h3><p>Заготовки на Python и JavaScript с пояснением, что делает каждая строка.</p></div>
+        <div class="feat"><div class="ico">≡</div><h3>Сокращает текст</h3><p>Пришлите абзац или файл .txt — получите главную мысль в двух-трёх предложениях.</p></div>
+        <div class="feat"><div class="ico">▣</div><h3>Агент для ПК</h3><p>Пошаговые задачи: порядок в папках, документ по плану, разбор файла. В демо — наглядная симуляция.</p></div>
+        <div class="feat"><div class="ico">⚡</div><h3>Онлайн-модель бесплатно</h3><p>Пробует публичный бесплатный API без ключа и регистрации. Если сервис занят или требует проверку — подстрахует офлайн-ядро.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap section" id="pricing">
+      <div class="section-head">
+        <h2>Тарифы</h2>
+        <p>Начните бесплатно, откройте безлимит на Pro или активируйте код владельца — бесконечную подписку без оплаты.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price">
+          <p class="name">Free</p>
+          <div class="cost">0 ₽ <small>навсегда</small></div>
+          <ul>
+            <li>20 запросов в день</li>
+            <li>Чат, история диалогов, быстрые подсказки</li>
+            <li>Офлайн-ядро: счёт, планы, выжимка текста, заготовки кода</li>
+            <li>Агент для ПК и разбор файлов с компьютера</li>
+            <li>Установка на ПК и телефон как приложение</li>
+          </ul>
+          <button class="btn btn-block" type="button" data-choose-plan="free">Начать бесплатно</button>
+        </div>
+        <div class="price pro">
+          <p class="name">Pro</p>
+          <div class="cost">299 ₽ <small>/ месяц · демо</small></div>
+          <ul>
+            <li>Безлимитные запросы</li>
+            <li>Всё из Free</li>
+            <li>Онлайн-режим без ожидания лимита Free</li>
+            <li>Приоритетная поддержка</li>
+            <li>Код владельца — бесконечная подписка без оплаты</li>
+          </ul>
+          <button class="btn btn-gold btn-block" type="button" data-choose-plan="pro">Оформить Pro (демо)</button>
+        </div>
+      </div>
+      <p class="note" style="margin-top:12px">Оплата в демо-версии не проводится: тариф переключается сразу и запоминается в браузере. Онлайн-ответы идут через публичные бесплатные сервисы и бывают недоступны — тогда отвечает офлайн-ядро.</p>
+    </div>
+
+    <div class="wrap section" id="download">
+      <div class="section-head">
+        <h2>Скачать Орбиту AI</h2>
+        <p>Приложение устанавливается как PWA из браузера или скачивается архивом. Один и тот же файл работает на компьютере и телефоне.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <h3>Windows, macOS, Linux</h3>
+          <p>Скачайте архив, распакуйте в удобную папку и откройте index.html. Или установите как приложение из браузера.</p>
+          <a class="btn btn-primary" href="orbita-ai-app.zip" download id="downloadZipBtn">Скачать архив для ПК</a>
+        </div>
+        <div class="dl-card">
+          <h3>Android</h3>
+          <p>Откройте эту страницу в Chrome, нажмите «Установить приложение» — значок появится на рабочем столе.</p>
+          <button class="btn" type="button" id="installBtn">Установить приложение</button>
+        </div>
+        <div class="dl-card">
+          <h3>iPhone и iPad</h3>
+          <p>В Safari нажмите «Поделиться» → «На экран „Домой“». После этого Орбита AI открывается как обычное приложение.</p>
+          <button class="btn btn-ghost" type="button" id="iosHintBtn">Как установить на iPhone</button>
+        </div>
+      </div>
+      <details class="how">
+        <summary>Как это работает</summary>
+        <ol>
+          <li>После установки откройте приложение и напишите вопрос в чат.</li>
+          <li>Если интернет есть, отвечает бесплатная онлайн-модель через публичный API — ключ и регистрация не нужны.</li>
+          <li>Если сервис временно ограничил запросы или вы офлайн, отвечает встроенное офлайн-ядро: счёт, планы, выжимка текста, заготовки кода.</li>
+          <li>Диалоги хранятся только в вашем браузере. Сообщения, отправленные онлайн-модели, обрабатывает сторонний бесплатный сервис — не пишите туда пароли и чужие персональные данные.</li>
+          <li>Этот же файл — готовый сайт: папку <code>orbita-ai</code> можно опубликовать на любом хостинге статики (GitHub Pages, Netlify, Vercel, Cloudflare Pages), и приложение будет открываться по ссылке как сайт.</li>
+        </ol>
+      </details>
+    </div>
+
+    <footer class="site">
+      <div class="wrap">
+        <span>© 2026 Орбита AI. Демо-приложение.</span>
+        <span>Данные хранятся только в вашем браузере.</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ПРИЛОЖЕНИЕ -->
+  <section id="view-app" class="view" hidden>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Список чатов">
+        <div class="sidebar-head">
+          <span class="sidebar-title">Диалоги</span>
+          <button class="btn btn-sm btn-ghost sidebar-close" type="button" id="closeSidebarBtn" aria-label="Закрыть список чатов">✕</button>
+        </div>
+        <button class="btn btn-primary btn-block" type="button" id="newChatBtn">+ Новый чат</button>
+        <ul class="chat-list" id="chatList"></ul>
+        <div class="sidebar-foot">
+          <div>Тариф: <b id="sidePlan">Free</b></div>
+          <div id="sideUsage">Запросов сегодня: 0 / 20</div>
+          <div class="usage-bar" aria-hidden="true"><div class="usage-fill" id="usageFill"></div></div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <div class="ws-head">
+          <button class="btn btn-sm btn-ghost menu-btn" type="button" id="menuBtn" aria-label="Открыть список чатов">☰ Чаты</button>
+          <div class="tabs" role="tablist" aria-label="Разделы приложения">
+            <button class="tab-btn" type="button" role="tab" id="tab-chat" data-tab="chat" aria-controls="panel-chat" aria-selected="true">Чат</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-skills" data-tab="skills" aria-controls="panel-skills" aria-selected="false">Навыки</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-agent" data-tab="agent" aria-controls="panel-agent" aria-selected="false">Агент ПК</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-sub" data-tab="sub" aria-controls="panel-sub" aria-selected="false">Подписка</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false">Настройки</button>
+          </div>
+          <button class="btn btn-sm btn-ghost" type="button" id="backHomeBtn" style="margin-left:auto">На главную</button>
+        </div>
+
+        <!-- Чат -->
+        <section class="tabpanel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+          <div class="chat-scroll" id="chatScroll" aria-live="polite"></div>
+          <form class="composer" id="chatForm">
+            <label class="sr-only" for="chatInput">Сообщение для Орбиты AI</label>
+            <textarea id="chatInput" rows="1" placeholder="Спросите что угодно: «сколько будет 128*7», «напиши функцию на Python», «составь план»…"></textarea>
+            <button class="btn btn-primary" type="submit" id="sendBtn">Отправить</button>
+          </form>
+          <p class="note" id="engineNote">Офлайн-ядро включено. Онлайн-модель — бесплатно и без ключа — можно включить одной кнопкой.</p>
+          <button class="btn btn-sm btn-ghost" type="button" id="onlineToggleBtn" style="align-self:flex-start">Включить онлайн-режим</button>
+        </section>
+
+        <!-- Навыки -->
+        <section class="tabpanel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+          <div>
+            <h2 class="panel-title">Навыки</h2>
+            <p class="panel-sub">Нажмите «Попробовать» — запрос уйдёт в чат. Базовые навыки доступны на Free, остальные — на Pro.</p>
+          </div>
+          <div class="skills-grid" id="skillsGrid"></div>
+        </section>
+
+        <!-- Агент -->
+        <section class="tabpanel" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
+          <div>
+            <h2 class="panel-title">Агент для ПК</h2>
+            <p class="panel-sub">Агент выполняет задачу по шагам и показывает журнал. Доступно бесплатно. В браузерной версии шаги симулируются; реальное управление папками и окнами появится в настольной сборке.</p>
+          </div>
+          <div id="agentTasks" style="display:grid;gap:10px"></div>
+          <div>
+            <ul class="agent-steps" id="agentSteps"></ul>
+          </div>
+          <div class="agent-log" id="agentLog" aria-live="polite">Журнал агента пуст. Выберите задачу выше.</div>
+          <div class="file-box">
+            <label for="pcFile" style="font-size:13.5px;font-weight:600">Разобрать файл с компьютера:</label>
+            <input type="file" id="pcFile" accept=".txt,.md,.csv,.json,.log,text/plain">
+            <span class="note">Файл читается локально и никуда не отправляется.</span>
+          </div>
+          <p class="note" id="fileResult"></p>
+        </section>
+
+        <!-- Подписка -->
+        <section class="tabpanel" id="panel-sub" role="tabpanel" aria-labelledby="tab-sub" hidden>
+          <div>
+            <h2 class="panel-title">Подписка</h2>
+            <p class="panel-sub">Free — 20 запросов в день. Pro — безлимит. Владелец — бесконечная безлимитная подписка по коду.</p>
+          </div>
+          <div class="sub-grid">
+            <div class="sub-card" id="subFree">
+              <span class="tag" id="subFreeTag">Текущий тариф</span>
+              <h3>Free</h3>
+              <div class="cost">0 ₽</div>
+              <ul>
+                <li>20 запросов в день</li>
+                <li>Офлайн-ядро: счёт, планы, выжимка текста, заготовки кода</li>
+                <li>Агент для ПК и разбор файлов</li>
+                <li>История диалогов</li>
+              </ul>
+              <button class="btn btn-block" type="button" id="switchFreeBtn">Перейти на Free</button>
+            </div>
+            <div class="sub-card pro" id="subPro">
+              <span class="tag" id="subProTag">Рекомендуем</span>
+              <h3>Pro</h3>
+              <div class="cost">299 ₽ <small>/ месяц · демо</small></div>
+              <ul>
+                <li>Безлимитные запросы</li>
+                <li>Всё из Free</li>
+                <li>Онлайн-режим без ожидания лимита Free</li>
+                <li>Приоритетная поддержка</li>
+              </ul>
+              <button class="btn btn-gold btn-block" type="button" id="switchProBtn">Оформить Pro (демо)</button>
+            </div>
+          </div>
+          <div class="sub-card" id="subOwner" style="border-color:rgba(124,155,255,.55)">
+            <span class="tag" id="subOwnerTag">Для владельца</span>
+            <h3>Владелец — безлимит навсегда</h3>
+            <p class="panel-sub" style="margin:4px 0 10px">Введите код владельца, чтобы включить бесконечную подписку без оплаты и лимитов.</p>
+            <form id="codeForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+              <label class="field" style="flex:1;min-width:200px"><span>Код подписки</span>
+                <input type="text" id="codeInput" placeholder="ORBITA-PRO или ORBITA-OWNER" autocomplete="off">
+              </label>
+              <button class="btn btn-primary" type="submit">Активировать</button>
+            </form>
+            <p class="note" id="subNote" style="margin-top:10px">Оплата в демо-версии не проводится: тариф переключается сразу. Коды: ORBITA-PRO — безлимит Pro, ORBITA-OWNER — бесконечная подписка владельца.</p>
+          </div>
+        </section>
+
+        <!-- Настройки -->
+        <section class="tabpanel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+          <div>
+            <h2 class="panel-title">Настройки</h2>
+            <p class="panel-sub">Ключи и регистрация не требуются. Здесь можно включить или выключить онлайн-модель и очистить историю.</p>
+          </div>
+          <form class="form-grid" id="settingsForm">
+            <label class="field" style="grid-template-columns:auto 1fr;align-items:center;gap:10px">
+              <input type="checkbox" id="setOnline" style="width:18px;height:18px">
+              <span style="color:var(--text);font-size:14px">Отвечать через бесплатную онлайн-модель (без ключа). Если она недоступна — отвечает офлайн-ядро.</span>
+            </label>
+            <div class="row-actions">
+              <button class="btn btn-primary" type="submit">Сохранить</button>
+              <button class="btn" type="button" id="clearChatsBtn">Очистить все диалоги</button>
+              <button class="btn btn-ghost" type="button" id="resetAllBtn">Сбросить приложение</button>
+            </div>
+          </form>
+          <p class="note" id="settingsStatus"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORAGE_KEY = 'orbita-ai-v2';
+
+  function $(id){ return document.getElementById(id); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+  var FREE_LIMIT = 20;
+
+  function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+
+  function defaultState(){
+    return { chats: [], activeChatId: null, online: false, plan: 'free', usedDate: todayKey(), usedCount: 0 };
+  }
+
+  var state = defaultState();
+
+  function loadState(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state.chats = Array.isArray(parsed.chats) ? parsed.chats : [];
+        state.activeChatId = parsed.activeChatId || null;
+        state.online = parsed.online === true;
+        state.plan = (parsed.plan === 'pro' || parsed.plan === 'owner') ? parsed.plan : 'free';
+        state.usedDate = parsed.usedDate || todayKey();
+        state.usedCount = typeof parsed.usedCount === 'number' ? parsed.usedCount : 0;
+      }
+    } catch (e) { /* хранилище недоступно — работаем в памяти */ }
+  }
+
+  function rollUsageDate(){
+    if (state.usedDate !== todayKey()) { state.usedDate = todayKey(); state.usedCount = 0; }
+  }
+
+  function saveState(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+  }
+
+  /* ============ Маршрутизация видов ============ */
+  function showLanding(){
+    $('view-landing').hidden = false;
+    $('view-app').hidden = true;
+    document.title = 'Орбита AI — нейросеть-ассистент для ПК и телефона';
+  }
+  function showApp(tab){
+    $('view-landing').hidden = true;
+    $('view-app').hidden = false;
+    document.title = 'Орбита AI — приложение';
+    selectTab(tab || currentTab);
+    renderAll();
+    closeSidebar();
+  }
+  function openApp(tab){ location.hash = '#app' + (tab ? '/' + tab : ''); }
+  function route(){
+    var h = location.hash || '';
+    if (h.indexOf('#app') === 0) {
+      var parts = h.split('/');
+      showApp(parts[1] || 'chat');
+    } else {
+      showLanding();
+      if (h && h.length > 1) {
+        var target = document.getElementById(h.slice(1));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ============ Табы ============ */
+  var currentTab = 'chat';
+  function selectTab(name){
+    currentTab = name;
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = $('panel-' + b.getAttribute('data-tab'));
+      if (panel) panel.hidden = !on;
+    }
+  }
+  document.querySelector('.tabs').addEventListener('click', function(e){
+    var b = e.target.closest('.tab-btn');
+    if (b) selectTab(b.getAttribute('data-tab'));
+  });
+
+  /* ============ Хранилище чатов ============ */
+  function activeChat(){
+    for (var i = 0; i < state.chats.length; i++) if (state.chats[i].id === state.activeChatId) return state.chats[i];
+    return null;
+  }
+  function ensureChat(){
+    var c = activeChat();
+    if (c) return c;
+    c = { id: uid(), title: 'Новый чат', messages: [] };
+    state.chats.unshift(c);
+    state.activeChatId = c.id;
+    return c;
+  }
+  function trimTitle(text){
+    var t = text.replace(/\s+/g, ' ').trim();
+    return t.length > 30 ? t.slice(0, 30) + '…' : (t || 'Новый чат');
+  }
+  function renderChatList(){
+    var list = $('chatList');
+    list.innerHTML = '';
+    state.chats.forEach(function(c){
+      var li = document.createElement('li');
+      li.className = 'chat-item' + (c.id === state.activeChatId ? ' active' : '');
+
+      var open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'chat-open';
+      open.textContent = c.title;
+      open.title = c.title;
+      open.setAttribute('aria-label', 'Открыть чат: ' + c.title);
+      open.addEventListener('click', function(){
+        state.activeChatId = c.id;
+        saveState();
+        renderChatList();
+        renderMessages();
+        closeSidebar();
+      });
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'chat-del';
+      del.textContent = '✕';
+      del.setAttribute('aria-label', 'Удалить чат: ' + c.title);
+      del.addEventListener('click', function(){ deleteChat(c.id); });
+
+      li.appendChild(open);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+  function deleteChat(id){
+    state.chats = state.chats.filter(function(c){ return c.id !== id; });
+    if (state.activeChatId === id) state.activeChatId = state.chats.length ? state.chats[0].id : null;
+    saveState();
+    renderChatList();
+    renderMessages();
+    toast('Чат удалён');
+  }
+
+  /* ============ Отрисовка сообщений ============ */
+  function buildBubble(text){
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    var parts = String(text).split('```');
+    parts.forEach(function(part, idx){
+      if (idx % 2 === 1) {
+        var pre = document.createElement('pre');
+        var code = document.createElement('code');
+        code.textContent = part.replace(/^[a-zA-Z0-9_-]+\n/, '');
+        pre.appendChild(code);
+        bubble.appendChild(pre);
+      } else if (part) {
+        bubble.appendChild(document.createTextNode(part));
+      }
+    });
+    return bubble;
+  }
+
+  function renderMessages(){
+    var scroll = $('chatScroll');
+    scroll.innerHTML = '';
+    var chat = activeChat();
+    if (!chat || chat.messages.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'empty';
+      var h = document.createElement('h3');
+      h.textContent = 'Чем помочь?';
+      var p = document.createElement('p');
+      p.textContent = 'Напишите вопрос — сразу ответит офлайн-ядро. Онлайн-модель без ключа включается кнопкой под полем ввода.';
+      var chips = document.createElement('div');
+      chips.className = 'chips';
+      ['Что ты умеешь?', 'Сколько будет 128*7+14', 'Составь план подготовки к экзамену', 'Напиши функцию на Python для сортировки списка', 'Объясни, что такое нейросеть'].forEach(function(q){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = q;
+        b.addEventListener('click', function(){ sendMessage(q); });
+        chips.appendChild(b);
+      });
+      empty.appendChild(h);
+      empty.appendChild(p);
+      empty.appendChild(chips);
+      scroll.appendChild(empty);
+      return;
+    }
+    chat.messages.forEach(function(m){
+      var row = document.createElement('div');
+      row.className = 'msg ' + (m.role === 'user' ? 'user' : 'assistant');
+      var av = document.createElement('div');
+      av.className = 'avatar';
+      av.textContent = m.role === 'user' ? 'Вы' : 'AI';
+      var bubble = buildBubble(m.text);
+      if (m.meta) {
+        var meta = document.createElement('span');
+        meta.className = 'meta';
+        meta.textContent = m.meta;
+        bubble.appendChild(meta);
+      }
+      row.appendChild(av);
+      row.appendChild(bubble);
+      scroll.appendChild(row);
+    });
+    scroll.scrollTop = scroll.scrollHeight;
+  }
+
+  /* ============ Офлайн-ядро ============ */
+  var KB = [
+    { re: /нейросет|нейронк|искусственн\w* интеллект|\bии\b/i, title: 'нейросеть',
+      text: 'Нейросеть — это математическая модель из слоёв «нейронов», которая учится на примерах находить закономерности. Большие языковые модели предсказывают следующее слово в тексте и за счёт этого умеют отвечать на вопросы, писать и переводить. Чем больше качественных данных и параметров, тем шире возможности модели.' },
+    { re: /орбит\w* ai|что такое орбита/i, title: 'Орбита AI',
+      text: 'Орбита AI — ассистент, который работает в браузере и устанавливается как приложение на ПК и телефон. Он бесплатный: без ключей и подписок. С интернетом отвечает бесплатная онлайн-модель, а без него — офлайн-ядро: счёт, заготовки кода, выжимка текста, планы.' },
+    { re: /python|питон|пайтон/i, title: 'Python',
+      text: 'Python — популярный язык программирования с простым синтаксисом. Его используют для автоматизации, анализа данных, машинного обучения и веб-разработки. Код читается почти как английский текст, поэтому Python часто советуют новичкам.' },
+    { re: /javascript|джаваскрипт|\bjs\b/i, title: 'JavaScript',
+      text: 'JavaScript — язык, который выполняется в браузере и оживляет страницы: реагирует на клики, отправляет запросы, обновляет интерфейс. С появлением Node.js на нём пишут и серверные программы.' },
+    { re: /ч[её]рн\w* дыр/i, title: 'чёрная дыра',
+      text: 'Чёрная дыра — область пространства, где гравитация настолько сильна, что покинуть её не может даже свет. Она образуется при сжатии очень массивных звёзд. Границу, за которой нет возврата, называют горизонтом событий.' },
+    { re: /фотосинтез/i, title: 'фотосинтез',
+      text: 'Фотосинтез — процесс, при котором растения и некоторые бактерии используют энергию света, чтобы превращать углекислый газ и воду в глюкозу и кислород. Это основа почти всех пищевых цепочек на Земле.' },
+    { re: /блокчейн/i, title: 'блокчейн',
+      text: 'Блокчейн — распределённый журнал записей, разбитый на связанные блоки. Каждый блок хранит хеш предыдущего, поэтому незаметно изменить старые данные трудно. На этой идее строятся криптовалюты и некоторые системы учёта.' },
+    { re: /квантов\w* компьютер/i, title: 'квантовый компьютер',
+      text: 'Квантовый компьютер использует кубиты, которые могут находиться в суперпозиции состояний. Для отдельных задач — например, разложения больших чисел или моделирования молекул — он обещает ускорение, но универсальные машины пока только разрабатываются.' },
+    { re: /космос|вселенн|планет/i, title: 'космос',
+      text: 'Космос — всё пространство за пределами атмосферы Земли. Солнечная система состоит из Солнца, восьми планет, карликовых планет, спутников, астероидов и комет. Ближайшая к нам звезда после Солнца — Проксима Центавра, около 4,2 светового года.' },
+    { re: /интернет/i, title: 'интернет',
+      text: 'Интернет — глобальная сеть сетей: компьютеры обмениваются данными по протоколам TCP/IP. Сайты открываются по протоколу HTTP(S), доменные имена переводятся в адреса через DNS.' },
+    { re: /солнц/i, title: 'Солнце',
+      text: 'Солнце — звезда в центре Солнечной системы, раскалённый шар из водорода и гелия. На него приходится около 99,8 % массы Солнечной системы. Свет от Солнца до Земли идёт примерно 8 минут 20 секунд.' },
+    { re: /лун[аеуы]/i, title: 'Луна',
+      text: 'Луна — единственный естественный спутник Земли. Она делает один оборот вокруг Земли примерно за 27,3 суток и всегда повёрнута к нам одной стороной. Приливные силы Луны вызывает приливы и отливы в океанах.' },
+    { re: /вод[аеыу]\b|h2o/i, title: 'вода',
+      text: 'Вода — соединение водорода и кислорода (H₂O). При обычных условиях это жидкость без цвета и запаха; она замерзает при 0 °C и кипит при 100 °C. Вода — универсальный растворитель и основа жизни на Земле.' },
+    { re: /скорост\w* света/i, title: 'скорость света',
+      text: 'Скорость света в вакууме — примерно 299 792 458 метров в секунду (около 300 000 км/с). Это предельная скорость передачи информации и одно из фундаментальных постоянных физики.' },
+    { re: /\bднк\b/i, title: 'ДНК',
+      text: 'ДНК — молекула, в которой записана наследственная информация живых организмов. Она имеет форму двойной спирали, а её «буквы» — нуклеотиды A, T, G и C. Порядок этих букв задаёт инструкции для синтеза белков.' },
+    { re: /эволюц/i, title: 'эволюция',
+      text: 'Биологическая эволюция — изменение наследственных признаков популяций из поколения в поколение. Главные механизмы — мутации, естественный отбор, дрейф генов и миграция. Наблюдения и генетика подтверждают её на множестве примеров.' },
+    { re: /гравитац|притяжен/i, title: 'гравитация',
+      text: 'Гравитация — фундаментальное взаимодействие, из-за которого тела притягиваются друг к другу. По теории Ньютона сила притяжения растёт с массой и убывает с квадратом расстояния, а общая теория относительности Эйнштейна описывает её как искривление пространства-времени.' },
+    { re: /атом/i, title: 'атом',
+      text: 'Атом — мельчайшая частица химического элемента, сохраняющая его свойства. Он состоит из ядра (протоны и нейтроны) и электронов, движущихся вокруг. Число протонов в ядре определяет, какой это элемент.' },
+    { re: /алгоритм/i, title: 'алгоритм',
+      text: 'Алгоритм — конечная последовательность понятных шагов для решения задачи. Свойства хорошего алгоритма: конечность, определённость, массовость и результативность. Примеры — сортировка списка, поиск в массиве, рецепт приготовления блюда.' },
+    { re: /сон\b|спать|высыпаться/i, title: 'сон',
+      text: 'Сон — состояние с пониженной реакцией на окружающее, во время которого мозг перерабатывает информацию и восстанавливает силы. Большинству взрослых нужно 7–9 часов сна в сутки. Регулярный режим и отсутствие экрана перед сном улучшают его качество.' }
+  ];
+
+  var CODE_SAMPLES = {
+    python_sort: 'def sort_numbers(numbers):\n    """Возвращает новый список, отсортированный по возрастанию."""\n    return sorted(numbers)\n\nprint(sort_numbers([3, 1, 4, 1, 5]))  # [1, 1, 3, 4, 5]',
+    python_file: 'with open("data.txt", "r", encoding="utf-8") as f:\n    for line in f:\n        print(line.strip())',
+    python_greet: 'def greet(name):\n    return f"Привет, {name}!"\n\nprint(greet("Орбита"))',
+    js_sort: 'const sortNumbers = (numbers) => [...numbers].sort((a, b) => a - b);\nconsole.log(sortNumbers([3, 1, 4, 1, 5])); // [1, 1, 3, 4, 5]',
+    js_fetch: 'async function loadData(url) {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error("Ошибка запроса: " + response.status);\n  return response.json();\n}',
+    js_greet: 'function greet(name) {\n  return `Привет, ${name}!`;\n}\nconsole.log(greet("Орбита"));',
+    html_page: '<!doctype html>\n<html lang="ru">\n<head>\n  <meta charset="utf-8">\n  <title>Моя страница</title>\n</head>\n<body>\n  <h1>Привет!</h1>\n  <p>Это моя первая страница.</p>\n</body>\n</html>',
+    sql_select: 'SELECT name, email\nFROM users\nWHERE active = 1\nORDER BY name;'
+  };
+
+  function calc(expr){
+    var cleaned = expr.replace(/\^/g, '**').replace(/(\d)\s*%/g, '$1/100');
+    if (!/^[0-9+\-*/().\s]+$/.test(cleaned.replace(/\*\*/g, '*'))) return null;
+    try {
+      var v = Function('"use strict";return (' + cleaned + ')')();
+      if (typeof v === 'number' && isFinite(v)) {
+        var rounded = Math.round(v * 1e9) / 1e9;
+        return String(rounded).replace('.', ',');
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function tryMath(q){
+    var t = q.trim().toLowerCase().replace(/[?=]/g, ' ');
+    t = t.replace(/(сколько будет|посчитай|вычисли|реши|пример|пожалуйста|это|будет)/g, ' ').trim();
+    if (!/\d/.test(t)) return null;
+    if (!/[+\-*/^]|%/.test(t)) return null;
+    if (!/^[0-9+\-*/().%\s^]+$/.test(t)) return null;
+    var expr = t.replace(/\s+/g, ' ').trim();
+    var res = calc(expr);
+    if (res === null) return null;
+    return 'Получается ' + res + '.\n\nПроверка: ' + expr + ' = ' + res + '.';
+  }
+
+  function summarize(text){
+    var clean = text.replace(/\s+/g, ' ').trim();
+    if (!clean) return 'Текст пустой — пришлите абзац или файл.';
+    var sents = clean.split(/(?<=[.!?…])\s+/).filter(function(s){ return s.length > 15; });
+    if (sents.length <= 2) {
+      return 'Текст короткий, вот его суть:\n' + clean.slice(0, 400) + (clean.length > 400 ? '…' : '');
+    }
+    var freq = {};
+    clean.toLowerCase().replace(/[^a-zа-яё0-9\s]/gi, ' ').split(/\s+/).forEach(function(w){
+      if (w.length < 4) return;
+      freq[w] = (freq[w] || 0) + 1;
+    });
+    var scored = sents.map(function(s, i){
+      var ws = s.toLowerCase().replace(/[^a-zа-яё0-9\s]/gi, ' ').split(/\s+/);
+      var score = 0;
+      ws.forEach(function(w){ score += freq[w] || 0; });
+      return { i: i, s: s, score: score / Math.sqrt(ws.length + 1) };
+    });
+    scored.sort(function(a, b){ return b.score - a.score; });
+    var top = scored.slice(0, Math.min(3, sents.length)).sort(function(a, b){ return a.i - b.i; });
+    return 'Коротко о главном:\n— ' + top.map(function(x){ return x.s.trim(); }).join('\n— ');
+  }
+
+  function makePlan(topic){
+    var t = topic || 'ваша задача';
+    return 'План: ' + t + '\n' +
+      '1. Сформулируйте результат: что должно получиться и как вы поймёте, что готово.\n' +
+      '2. Соберите исходные данные: материалы, сроки, ограничения.\n' +
+      '3. Разбейте работу на 3–5 крупных этапов и расставьте их по порядку.\n' +
+      '4. На каждый этап отведите время с запасом 20–30 %.\n' +
+      '5. Начните с самого короткого этапа, чтобы быстро получить первый результат.\n' +
+      '6. В конце сверьте результат с критерием из пункта 1 и отметьте, что улучшить.\n\n' +
+      'Скажите, сколько у вас времени и какие есть материалы, — уточню план под вашу ситуацию.';
+  }
+
+  function codeAnswer(q){
+    var t = q.toLowerCase();
+    if (/html|веб-страниц|сайт/.test(t)) {
+      return 'Вот заготовка HTML-страницы:\n\n```html\n' + CODE_SAMPLES.html_page + '\n```\nСохраните её как index.html и откройте в браузере — получится простая страница.';
+    }
+    if (/\bsql\b|база данных|запрос к базе/.test(t)) {
+      return 'Вот пример SQL-запроса:\n\n```sql\n' + CODE_SAMPLES.sql_select + '\n```\nОн выбирает активных пользователей и сортирует их по имени.';
+    }
+    var isPy = /python|питон|пайтон/.test(t);
+    var code, note;
+    if (/сортир|sort/.test(t)) {
+      code = isPy ? CODE_SAMPLES.python_sort : CODE_SAMPLES.js_sort;
+      note = 'Функция возвращает новый отсортированный список, не меняя исходный.';
+    } else if (/файл|file|читать|read/.test(t)) {
+      code = isPy ? CODE_SAMPLES.python_file : CODE_SAMPLES.js_fetch;
+      note = isPy ? 'Файл открывается в кодировке UTF-8 и читается построчно через with — файл закроется автоматически.' : 'Функция загружает данные по адресу и возвращает JSON; при ошибке выбрасывает исключение.';
+    } else if (/запрос|fetch|api|сайт/.test(t) && !isPy) {
+      code = CODE_SAMPLES.js_fetch;
+      note = 'Функция загружает данные по адресу и возвращает JSON; при ошибке выбрасывает исключение.';
+    } else {
+      code = isPy ? CODE_SAMPLES.python_greet : CODE_SAMPLES.js_greet;
+      note = 'Простой пример функции и её вызова.';
+    }
+    return 'Вот заготовка на ' + (isPy ? 'Python' : 'JavaScript') + ':\n\n```' + (isPy ? 'python' : 'javascript') + '\n' + code + '\n```\n' + note + '\n\nЭто шаблон из офлайн-навыка. Подробное решение под вашу задачу даст онлайн-модель, когда сервис доступен.';
+  }
+
+  function fmtNum(v){
+    if (typeof v !== 'number' || !isFinite(v)) return '—';
+    var r = Math.round(v * 1000) / 1000;
+    return String(r).replace('.', ',');
+  }
+
+  function tryPercent(q){
+    var t = q.toLowerCase().replace(',', '.').replace(/[?]/g, '');
+    var m = /(\d+(?:\.\d+)?)\s*%\s*от\s*(\d+(?:\.\d+)?)/.exec(t);
+    if (m) {
+      var part = parseFloat(m[1]) * parseFloat(m[2]) / 100;
+      return m[1] + '% от ' + m[2] + ' — это ' + fmtNum(part) + '.';
+    }
+    var m2 = /сколько\s*(?:%|процент[а-я]*)\s*(?:составляет)?\s*(\d+(?:\.\d+)?)\s*от\s*(\d+(?:\.\d+)?)/.exec(t);
+    if (m2) {
+      var p = parseFloat(m2[1]) / parseFloat(m2[2]) * 100;
+      return fmtNum(m2[1]) + ' от ' + fmtNum(m2[2]) + ' — это ' + fmtNum(p) + ' %.';
+    }
+    return null;
+  }
+
+  var UNIT_LABEL = { km: 'км', mi: 'миль', kg: 'кг', lb: 'фунтов', c: '°C', f: '°F', h: 'ч', min: 'мин', gb: 'ГБ', mb: 'МБ', 'in': 'дюймов', cm: 'см' };
+
+  function unitKey(u){
+    u = u.toLowerCase().replace(/\s+/g, '');
+    if (u.indexOf('км') === 0) return 'km';
+    if (u.indexOf('кг') === 0) return 'kg';
+    if (u.indexOf('фунт') === 0) return 'lb';
+    if (u.indexOf('мил') === 0) return 'mi';
+    if (u.indexOf('градус') === 0) { return u.indexOf('f') > 0 ? 'f' : (u.indexOf('c') > 0 ? 'c' : null); }
+    if (u === '°c' || u === 'c') return 'c';
+    if (u === '°f' || u === 'f') return 'f';
+    if (u.indexOf('час') === 0 || u === 'ч') return 'h';
+    if (u.indexOf('мин') === 0) return 'min';
+    if (u.indexOf('гб') === 0 || u.indexOf('гбайт') === 0) return 'gb';
+    if (u.indexOf('мб') === 0 || u.indexOf('мбайт') === 0) return 'mb';
+    if (u.indexOf('дюйм') === 0) return 'in';
+    if (u === 'см') return 'cm';
+    return null;
+  }
+
+  function convertValue(v, from, to){
+    if (from === 'km' && to === 'mi') return v * 0.621371;
+    if (from === 'mi' && to === 'km') return v * 1.609344;
+    if (from === 'kg' && to === 'lb') return v * 2.2046226;
+    if (from === 'lb' && to === 'kg') return v * 0.45359237;
+    if (from === 'c' && to === 'f') return v * 9 / 5 + 32;
+    if (from === 'f' && to === 'c') return (v - 32) * 5 / 9;
+    if (from === 'h' && to === 'min') return v * 60;
+    if (from === 'min' && to === 'h') return v / 60;
+    if (from === 'gb' && to === 'mb') return v * 1024;
+    if (from === 'mb' && to === 'gb') return v / 1024;
+    if (from === 'in' && to === 'cm') return v * 2.54;
+    if (from === 'cm' && to === 'in') return v / 2.54;
+    return null;
+  }
+
+  function tryConvert(q){
+    var t = q.toLowerCase().replace(',', '.');
+    var m = /(-?\d+(?:\.\d+)?)\s*(км|кг|фунт[а-я]*|мил[а-я]*|градус[а-я]*\s*[cf]|°\s*[cf]|[cf]|часов|часа|час|ч|минут[а-я]*|мин|гбайт|гб|мбайт|мб|дюйм[а-я]*|см)\s*(?:в|во|→|->)\s*(км|кг|фунт[а-я]*|мил[а-я]*|градус[а-я]*\s*[cf]|°\s*[cf]|[cf]|часов|часа|час|ч|минут[а-я]*|мин|гбайт|гб|мбайт|мб|дюйм[а-я]*|см)/.exec(t);
+    if (!m) return null;
+    var from = unitKey(m[2]);
+    var to = unitKey(m[3]);
+    if (!from || !to || from === to) return null;
+    var v = parseFloat(m[1]);
+    var r = convertValue(v, from, to);
+    if (r === null) return null;
+    return fmtNum(v) + ' ' + UNIT_LABEL[from] + ' = ' + fmtNum(r) + ' ' + UNIT_LABEL[to] + '.';
+  }
+
+  var DICT = {
+    'привет': 'hello', 'пока': 'bye', 'спасибо': 'thank you', 'пожалуйста': 'please', 'да': 'yes', 'нет': 'no',
+    'доброе утро': 'good morning', 'добрый день': 'good afternoon', 'добрый вечер': 'good evening', 'до свидания': 'goodbye', 'извините': 'sorry',
+    'как дела': 'how are you', 'меня зовут': 'my name is', 'хорошо': 'good', 'плохо': 'bad',
+    'вода': 'water', 'хлеб': 'bread', 'дом': 'house', 'кот': 'cat', 'собака': 'dog', 'друг': 'friend', 'любовь': 'love',
+    'мир': 'world', 'время': 'time', 'день': 'day', 'ночь': 'night', 'школа': 'school', 'работа': 'work', 'машина': 'car',
+    'книга': 'book', 'город': 'city', 'страна': 'country', 'язык': 'language', 'компьютер': 'computer', 'интернет': 'internet',
+    'нейросеть': 'neural network', 'искусственный интеллект': 'artificial intelligence', 'деньги': 'money', 'еда': 'food',
+    'солнце': 'sun', 'луна': 'moon', 'звезда': 'star', 'небо': 'sky', 'море': 'sea', 'река': 'river', 'лес': 'forest', 'гора': 'mountain'
+  };
+
+  function tryTranslate(q){
+    var t = q.toLowerCase();
+    if (!/(переведи|перевести|перевод|как будет по|как по-английски|как по русски)/.test(t)) return null;
+    var body = '';
+    var ci = q.indexOf(':');
+    if (ci >= 0) body = q.slice(ci + 1);
+    else body = q.replace(/^.*?(переведи|перевести|перевод|как будет|как по-английски|как по русски|на английский|на русский)\s*/i, '');
+    body = body.replace(/[?!.]+$/g, '').replace(/\s+/g, ' ').trim();
+    if (!body) return 'Напишите так: «Переведи на английский: привет» или «Переведи: hello».';
+    var low = body.toLowerCase();
+    if (DICT[low]) return '«' + body + '» по-английски — ' + DICT[low] + '.';
+    for (var k in DICT) {
+      if (DICT.hasOwnProperty(k) && DICT[k] === low) return '«' + body + '» по-русски — ' + k + '.';
+    }
+    return 'Во встроенном словаре нет слова «' + body + '»: он небольшой, только базовые слова и фразы. Для полного перевода нужна языковая модель.';
+  }
+
+  function localAnswer(q){
+    var t = q.trim().toLowerCase();
+    if (!t) return 'Напишите вопрос — отвечу.';
+
+    var math = tryMath(q);
+    if (math) return math;
+
+    var pct = tryPercent(q);
+    if (pct) return pct;
+
+    var conv = tryConvert(q);
+    if (conv) return conv;
+
+    var tr = tryTranslate(q);
+    if (tr) return tr;
+
+    if (/^(привет|здравствуй|добрый (день|вечер|утро)|хай|hi|hello|салют)/.test(t)) {
+      return 'Привет! Я Орбита AI. Могу посчитать пример, объяснить тему, предложить план или написать заготовку кода. Спросите — или нажмите «Что ты умеешь?».';
+    }
+    if (/^(спасибо|благодарю|спс|thanks|thank you)/.test(t)) {
+      return 'Пожалуйста! Если нужно что-то ещё — спрашивайте.';
+    }
+    if (/^(пока|до свидания|прощай|bye|увидимся)/.test(t)) {
+      return 'До встречи! Диалог сохранён — вернётесь, продолжим с того же места.';
+    }
+    if (/(как дела|как ты|как настроение|как сам)/.test(t)) {
+      return 'Всё отлично, работаю в штатном режиме. А у вас как? Чем помочь?';
+    }
+    if (/(который час|сколько времени|текущее время|время сейчас)/.test(t)) {
+      var now = new Date();
+      return 'Сейчас ' + now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '.';
+    }
+    if (/(посчитай|сколько).*(слов|символ|букв|знак)/.test(t)) {
+      var tm = q.match(/:\s*([\s\S]+)$/);
+      if (!tm) return 'Напишите текст после двоеточия: «Посчитай слова: ваш текст».';
+      var srcText = tm[1];
+      var words = srcText.trim().split(/\s+/).filter(Boolean).length;
+      var noSpace = srcText.replace(/\s/g, '').length;
+      return 'В тексте ' + words + ' слов, ' + noSpace + ' символов без пробелов и ' + srcText.replace(/\n/g, ' ').trim().length + ' символов с пробелами.';
+    }
+    if (/(сгенерируй|сделай|придумай|дай|нужен|создай).*парол/.test(t)) {
+      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+      var len = 16;
+      var lm = /(\d+)\s*(?:символ|знак|букв)/.exec(t);
+      if (lm) len = Math.max(8, Math.min(32, parseInt(lm[1], 10)));
+      var out = '';
+      var hasCrypto = !!(window.crypto && window.crypto.getRandomValues);
+      for (var pi = 0; pi < len; pi++) {
+        var rnd;
+        if (hasCrypto) { var buf = new Uint32Array(1); window.crypto.getRandomValues(buf); rnd = buf[0]; }
+        else rnd = Math.floor(Math.random() * 4294967296);
+        out += chars.charAt(rnd % chars.length);
+      }
+      return 'Случайный пароль (' + len + ' символов):\n\n```\n' + out + '\n```\n\nОн сгенерирован прямо в браузере и никуда не отправлялся.';
+    }
+    if (/(случайн\w* числ|рандомн\w* числ|число от)/.test(t)) {
+      var rm = /от\s*(-?\d+)\s*до\s*(-?\d+)/.exec(t);
+      if (!rm) return 'Напишите диапазон: «Случайное число от 1 до 100».';
+      var lo = parseInt(rm[1], 10), hi = parseInt(rm[2], 10);
+      if (lo > hi) { var sw = lo; lo = hi; hi = sw; }
+      return 'Случайное число от ' + lo + ' до ' + hi + ': ' + (lo + Math.floor(Math.random() * (hi - lo + 1))) + '.';
+    }
+    if (/(монетк|орел или решка|орёл или решка)/.test(t)) {
+      return Math.random() < 0.5 ? 'Орёл.' : 'Решка.';
+    }
+    if (/(брось|кинь|бросить).*(кубик|кость)|кубик/i.test(t)) {
+      return 'На кубике выпало ' + (1 + Math.floor(Math.random() * 6)) + '.';
+    }
+    if (/(что ты умеешь|твои возможности|чем ты можешь|что можешь|помощь)/.test(t)) {
+      return 'Сейчас я умею:\n• считать: «сколько будет 128*7+14», «15% от 200»;\n• конвертировать единицы: «10 км в мили», «100 c в f», «2 ч в мин»;\n• кратко объяснять темы: нейросеть, Python, космос, ДНК, гравитация и другие;\n• составлять план: «составь план подготовки к экзамену»;\n• делать выжимку и считать слова: «сократи: …», «посчитай слова: …»;\n• писать заготовки кода на Python и JavaScript;\n• генерировать пароли, случайные числа, бросать монетку и кубик;\n• переводить базовые слова: «переведи на английский: привет»;\n• разбирать .txt/.md/.csv файлы с компьютера (вкладка «Агент ПК»).\n\nОнлайн-режим включается кнопкой под полем ввода: он пробует публичный бесплатный API без ключа, но сервис нестабилен — тогда отвечает офлайн-ядро.';
+    }
+    if (/(кто ты|как тебя зовут|ты кто|что такое орбита ai)/.test(t)) {
+      return 'Я Орбита AI — бесплатный ассистент. С интернетом отвечаю через бесплатную онлайн-модель без ключа, а без него работаю офлайн-ядром с базовыми навыками.';
+    }
+    if (/(сократи|сделай выжимк|перескажи|кратко о|суть текста|выдели главное)/.test(t)) {
+      var body = q.replace(/^[^:]*:\s*/, '');
+      if (body.length < 60) return 'Пришлите текст после двоеточия или прикрепите файл во вкладке «Агент ПК» — сделаю выжимку в 2–3 предложениях. Например: «Сократи: <ваш текст>».';
+      return summarize(body);
+    }
+    if (/(составь план|сделай план|нужен план|план по|план подготовки|план для)/.test(t)) {
+      var topic = q.replace(/.*?(план[а-я]*\s*(по|для|подготовки к|к)?)\s*/i, '').replace(/[?.!]+$/, '').trim();
+      return makePlan(topic || 'ваша задача');
+    }
+    if (/(напиши|сделай|покажи|пример).*(код|функци|скрипт|программ|страниц|сайт)|^(код|функция)\b|python|javascript|питон|джаваскрипт|\bhtml\b|\bsql\b/.test(t)) {
+      return codeAnswer(q);
+    }
+    for (var i = 0; i < KB.length; i++) {
+      if (KB[i].re.test(t)) return KB[i].text;
+    }
+
+    var subject = q.replace(/[?.!]+$/, '').trim();
+    var shown = subject.length > 80 ? subject.slice(0, 80) + '…' : subject;
+    return 'Разбираю запрос «' + shown + '».\n\nОфлайн-ядро не знает эту тему, поэтому вот что можно сделать:\n1. Уточните вопрос: что именно нужно — объяснение, план, текст или расчёт?\n2. Повторите запрос чуть позже, когда бесплатная онлайн-модель освободится от лимита.\n3. Или попробуйте базовые навыки: «сколько будет 25*4», «составь план…», «сократи: …», «напиши функцию на Python».';
+  }
+
+  /* ============ Бесплатная онлайн-модель без ключа ============ */
+  var ONLINE_URL = 'https://text.pollinations.ai/';
+  var ONLINE_MODEL = 'openai-fast';
+
+  function fetchWithTimeout(url, options, ms){
+    return new Promise(function(resolve, reject){
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error('таймаут'));
+      }, ms);
+      var opts = Object.assign({}, options);
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts).then(function(res){ clearTimeout(timer); resolve(res); }, function(err){ clearTimeout(timer); reject(err); });
+    });
+  }
+
+  function buildOnlinePrompt(chat){
+    var lines = ['Ты — Орбита AI, дружелюбный и точный ассистент. Отвечай на языке пользователя, по умолчанию на русском. Не выдумывай факты.'];
+    var msgs = chat.messages.filter(function(m){ return !m.pending && (m.role === 'user' || m.role === 'assistant') && m.text; });
+    msgs = msgs.slice(-10);
+    var total = 0;
+    var picked = [];
+    for (var i = msgs.length - 1; i >= 0; i--) {
+      var t = msgs[i].text.replace(/\s+/g, ' ').trim();
+      if (t.length > 1500) t = t.slice(0, 1500) + '…';
+      if (total + t.length > 2500 && picked.length > 0) break;
+      total += t.length;
+      picked.unshift({ role: msgs[i].role, text: t });
+    }
+    picked.forEach(function(m){ lines.push((m.role === 'user' ? 'Пользователь: ' : 'Орбита AI: ') + m.text); });
+    lines.push('Орбита AI:');
+    return lines.join('\n');
+  }
+
+  function parseRetryAfter(body, res){
+    var m = /wait\s+(\d+)\s+second/i.exec(body || '') || /Retry after\s+(\d+)/i.exec(body || '');
+    if (m) return parseInt(m[1], 10);
+    var h = res && res.headers ? res.headers.get('Retry-After') : '';
+    if (h && /^\d+$/.test(h.trim())) return parseInt(h.trim(), 10);
+    return 0;
+  }
+
+  function askOnlineOnce(prompt){
+    var url = ONLINE_URL + encodeURIComponent(prompt) + '?model=' + encodeURIComponent(ONLINE_MODEL);
+    return fetchWithTimeout(url, { method: 'GET' }, 80000).then(function(res){
+      return res.text().then(function(body){
+        if (res.ok) {
+          var text = String(body || '').trim();
+          if (text) return { text: text, provider: 'Pollinations', model: ONLINE_MODEL, retryAfter: 0 };
+          return { error: 'пустой ответ', retry: true };
+        }
+        if (res.status === 429) return { error: 'лимит бесплатного API', retry: false, retryAfter: parseRetryAfter(body, res) || 45 };
+        var wait = parseRetryAfter(body, res);
+        if (wait) return { error: 'лимит бесплатного API', retry: false, retryAfter: wait };
+        return { error: 'HTTP ' + res.status, retry: res.status === 400 || res.status >= 500 };
+      });
+    }, function(err){
+      return { error: (err && err.message) ? err.message : 'сеть', retry: true };
+    });
+  }
+
+  function askOnline(chat){
+    var prompt = buildOnlinePrompt(chat);
+    var lastError = '';
+    function stop(reason, extra){
+      var e = new Error('online_unavailable');
+      e.reason = reason;
+      if (extra) { for (var k in extra) e[k] = extra[k]; }
+      throw e;
+    }
+    function attempt(n){
+      return askOnlineOnce(prompt).then(function(r){
+        if (r.text) return r;
+        lastError = r.error || 'онлайн-сервис недоступен';
+        if (r.retryAfter) stop('limit', { retryAfter: r.retryAfter });
+        if (r.retry && n < 3) {
+          return new Promise(function(resolve){ setTimeout(resolve, 400); }).then(function(){ return attempt(n + 1); });
+        }
+        stop('unavailable', { detail: lastError });
+      });
+    }
+    return attempt(1);
+  }
+
+  /* ============ Отправка сообщения ============ */
+  var busy = false;
+  var onlineNoticeShown = false;
+  function sendMessage(rawText){
+    var text = (rawText !== undefined ? rawText : $('chatInput').value).trim();
+    if (!text || busy) return;
+
+    rollUsageDate();
+    if (state.plan === 'free' && state.usedCount >= FREE_LIMIT) {
+      toast('Дневной лимит Free (20 запросов) исчерпан — откройте «Подписка», чтобы снять лимит');
+      selectTab('sub');
+      return;
+    }
+
+    var chat = ensureChat();
+    chat.messages.push({ role: 'user', text: text });
+    if (chat.title === 'Новый чат') chat.title = trimTitle(text);
+    if (state.plan === 'free') state.usedCount += 1;
+    saveState();
+    renderPlan();
+    if (rawText === undefined) $('chatInput').value = '';
+    autosize();
+
+    var target = { role: 'assistant', text: '', meta: '', pending: true };
+    chat.messages.push(target);
+    renderChatList();
+    renderMessages();
+
+    busy = true;
+    $('sendBtn').disabled = true;
+
+    function finish(){
+      delete target.pending;
+      busy = false;
+      $('sendBtn').disabled = false;
+      saveState();
+      renderMessages();
+      renderEngineNote();
+      renderPlan();
+    }
+
+    if (state.online) {
+      target.text = 'Думаю…';
+      renderMessages();
+      askOnline(chat).then(function(res){
+        target.text = res.text;
+        target.meta = 'Онлайн: ' + res.provider + ' · ' + res.model + ' · бесплатно, без ключа';
+        finish();
+      }).catch(function(err){
+        var isLimit = err && err.reason === 'limit';
+        var wait = isLimit && err.retryAfter ? err.retryAfter : 45;
+        target.text = localAnswer(text);
+        target.meta = isLimit
+          ? 'Офлайн-ядро · онлайн-лимит, повторите через ' + wait + ' с'
+          : 'Офлайн-ядро';
+        finish();
+        if (!onlineNoticeShown) {
+          onlineNoticeShown = true;
+          toast(isLimit
+            ? 'Онлайн-лимит: следующий онлайн-ответ через ' + wait + ' с — пока отвечает офлайн-ядро'
+            : 'Онлайн-сервис сейчас недоступен — отвечает офлайн-ядро');
+        }
+      });
+      return;
+    }
+
+    target.text = localAnswer(text);
+    target.meta = 'Офлайн-ядро';
+    finish();
+  }
+
+  /* ============ Режим и подписи ============ */
+  function renderEngineNote(){
+    $('engineNote').textContent = state.online
+      ? 'Онлайн-режим: бесплатная модель через публичный API без ключа (лимит — один ответ в ~45 секунд). Если сервис занят, отвечает офлайн-ядро.'
+      : 'Офлайн-ядро включено. Онлайн-модель — бесплатно и без ключа — можно включить одной кнопкой.';
+    $('settingsStatus').textContent = state.online
+      ? 'Онлайн-режим включён: запросы уходят в публичные бесплатные сервисы без ключа. Если они недоступны, отвечает офлайн-ядро.'
+      : 'Онлайн-модель выключена: приложение отвечает только офлайн-ядром.';
+    $('setOnline').checked = state.online;
+    if ($('onlineToggleBtn')) $('onlineToggleBtn').textContent = state.online ? 'Выключить онлайн-режим' : 'Включить онлайн-режим';
+  }
+
+  /* ============ Подписка ============ */
+  function planLabel(){
+    if (state.plan === 'owner') return 'Владелец';
+    if (state.plan === 'pro') return 'Pro';
+    return 'Free';
+  }
+
+  function renderPlan(){
+    rollUsageDate();
+    var label = planLabel();
+    var unlimited = state.plan !== 'free';
+    $('sidePlan').textContent = label;
+    $('sideUsage').textContent = unlimited ? 'Запросов: безлимит' : ('Запросов сегодня: ' + state.usedCount + ' / ' + FREE_LIMIT);
+    $('usageFill').style.width = unlimited ? '100%' : Math.min(100, Math.round(state.usedCount / FREE_LIMIT * 100)) + '%';
+    $('planBadge').textContent = label === 'Free' ? 'Free' : (label === 'Pro' ? 'PRO' : 'Владелец · безлимит');
+    $('planBadge').classList.toggle('pro', unlimited);
+
+    var isFree = state.plan === 'free';
+    var isPro = state.plan === 'pro';
+    var isOwner = state.plan === 'owner';
+    $('subFreeTag').textContent = isFree ? 'Текущий тариф' : 'Доступно';
+    $('subProTag').textContent = isPro ? 'Текущий тариф' : (isOwner ? 'Доступно' : 'Рекомендуем');
+    $('subOwnerTag').textContent = isOwner ? 'Текущий тариф' : 'Для владельца';
+    $('subFree').classList.toggle('current', isFree);
+    $('subPro').classList.toggle('current', isPro);
+    $('subOwner').classList.toggle('current', isOwner);
+    $('switchFreeBtn').textContent = isFree ? 'Ваш тариф' : 'Перейти на Free';
+    $('switchFreeBtn').disabled = isFree;
+    $('switchProBtn').textContent = isPro ? 'Pro подключён' : 'Оформить Pro (демо)';
+    $('switchProBtn').disabled = isPro;
+    document.querySelectorAll('[data-choose-plan]').forEach(function(b){
+      var p = b.getAttribute('data-choose-plan');
+      if (p === 'pro') { b.textContent = unlimited ? 'Тариф уже безлимитный' : 'Оформить Pro (демо)'; b.disabled = unlimited; }
+      else { b.textContent = isFree ? 'Ваш тариф' : 'Перейти на Free'; b.disabled = isFree; }
+    });
+  }
+
+  function setPlan(plan, silent){
+    state.plan = (plan === 'pro' || plan === 'owner') ? plan : 'free';
+    saveState();
+    renderPlan();
+    if (!silent) {
+      toast(state.plan === 'owner' ? 'Активирована бесконечная подписка владельца'
+        : (state.plan === 'pro' ? 'Тариф Pro подключён (демо)' : 'Вы на бесплатном тарифе Free'));
+    }
+  }
+
+  function activateCode(raw){
+    var code = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (code === 'ORBITA-OWNER') { setPlan('owner'); $('codeInput').value = ''; return; }
+    if (code === 'ORBITA-PRO') { setPlan('pro'); $('codeInput').value = ''; return; }
+    toast('Неверный код. Доступны ORBITA-PRO и ORBITA-OWNER');
+  }
+
+  function toggleOnline(){
+    state.online = !state.online;
+    saveState();
+    renderEngineNote();
+    toast(state.online ? 'Онлайн-режим включён: запросы пойдут в бесплатные публичные API без ключа' : 'Онлайн-режим выключен: отвечает офлайн-ядро');
+  }
+
+  /* ============ Навыки ============ */
+  var SKILLS = [
+    { name: 'Быстрый счёт', desc: 'Арифметика со скобками, степенями и процентами.', prompt: 'Сколько будет 128*7+14?' },
+    { name: 'Объяснение темы', desc: 'Коротко и по делу о нейросетях, Python, космосе и не только.', prompt: 'Объясни, что такое нейросеть' },
+    { name: 'План действий', desc: 'Пошаговый план под вашу задачу.', prompt: 'Составь план подготовки к экзамену' },
+    { name: 'Выжимка текста', desc: 'Главные мысли абзаца в двух-трёх предложениях.', prompt: 'Сократи: Нейросети учатся на больших наборах данных. Чем разнообразнее примеры, тем лучше модель обобщает. Современные языковые модели предсказывают следующее слово и потому умеют вести диалог, писать тексты и код.' },
+    { name: 'Заготовка кода', desc: 'Python или JavaScript с пояснением.', prompt: 'Напиши функцию на Python для сортировки списка' },
+    { name: 'Онлайн-модель', desc: 'Любые вопросы через бесплатный API без ключа.', prompt: 'Придумай 5 идей для небольшого проекта выходного дня' }
+  ];
+  function renderSkills(){
+    var grid = $('skillsGrid');
+    grid.innerHTML = '';
+    SKILLS.forEach(function(s){
+      var card = document.createElement('div');
+      card.className = 'skill';
+      var h = document.createElement('h3');
+      h.textContent = s.name;
+      var p = document.createElement('p');
+      p.textContent = s.desc;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-sm';
+      b.textContent = 'Попробовать';
+      b.addEventListener('click', function(){
+        selectTab('chat');
+        sendMessage(s.prompt);
+      });
+      card.appendChild(h);
+      card.appendChild(p);
+      card.appendChild(b);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ============ Агент для ПК ============ */
+  var AGENT_TASKS = [
+    { id: 'sort', title: 'Навести порядок в папке «Загрузки»', desc: 'Разложит файлы по типам: документы, изображения, архивы.',
+      steps: ['Сканирую папку «Загрузки»…', 'Найдено 14 файлов: 6 документов, 5 изображений, 3 архива.', 'Создаю папки «Документы», «Изображения», «Архивы».', 'Переношу файлы по типам…', 'Готово: 14 файлов разложены, ничего не удалено.'] },
+    { id: 'doc', title: 'Создать документ по плану', desc: 'Соберёт структуру и сохранит текстовый документ на рабочем столе.',
+      steps: ['Читаю тему и составляю структуру…', 'Разделы: цель, этапы, сроки, риски.', 'Пишу вступление и список шагов.', 'Сохраняю «План.txt» на рабочем столе.', 'Готово: документ создан.'] },
+    { id: 'screen', title: 'Разобрать скриншот', desc: 'Сделает снимок экрана и вытащит из него текст.',
+      steps: ['Делаю снимок экрана…', 'Распознаю текст на изображении…', 'Найдено 3 строки текста.', 'Отправляю результат в чат…', 'Готово: текст скопирован в диалог.'] }
+  ];
+  var agentTimer = null;
+
+  function renderAgentTasks(){
+    var box = $('agentTasks');
+    box.innerHTML = '';
+    AGENT_TASKS.forEach(function(task){
+      var row = document.createElement('div');
+      row.className = 'agent-row';
+      var info = document.createElement('div');
+      var b = document.createElement('b'); b.textContent = task.title;
+      var s = document.createElement('span'); s.textContent = task.desc;
+      info.appendChild(b); info.appendChild(s);
+      var run = document.createElement('button');
+      run.type = 'button';
+      run.className = 'btn btn-sm';
+      run.textContent = 'Запустить';
+      run.addEventListener('click', function(){ runAgentTask(task); });
+      row.appendChild(info); row.appendChild(run);
+      box.appendChild(row);
+    });
+  }
+
+  function logAgent(line){
+    var log = $('agentLog');
+    if (log.dataset.clean !== '1') { log.textContent = ''; log.dataset.clean = '1'; }
+    var time = new Date().toTimeString().slice(0, 8);
+    log.textContent += '[' + time + '] ' + line + '\n';
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function runAgentTask(task){
+    if (agentTimer) { clearTimeout(agentTimer); agentTimer = null; }
+    var stepsEl = $('agentSteps');
+    stepsEl.innerHTML = '';
+    var items = task.steps.map(function(text){
+      var li = document.createElement('li');
+      var st = document.createElement('span'); st.className = 'st'; st.textContent = '·';
+      var tx = document.createElement('span'); tx.textContent = text;
+      li.appendChild(st); li.appendChild(tx);
+      stepsEl.appendChild(li);
+      return li;
+    });
+    $('agentLog').textContent = '';
+    $('agentLog').dataset.clean = '1';
+    logAgent('Задача: ' + task.title);
+    logAgent('Режим: демонстрация шагов (без реального доступа к системе).');
+
+    var idx = 0;
+    function next(){
+      if (idx > 0) {
+        items[idx - 1].className = 'done';
+        items[idx - 1].querySelector('.st').textContent = '✓';
+      }
+      if (idx >= items.length) {
+        logAgent('Задача завершена.');
+        toast('Агент завершил задачу');
+        return;
+      }
+      items[idx].className = 'run';
+      items[idx].querySelector('.st').textContent = '…';
+      logAgent(task.steps[idx]);
+      idx += 1;
+      agentTimer = setTimeout(next, 550);
+    }
+    next();
+  }
+
+  function analyzeFile(file){
+    var out = $('fileResult');
+    if (!file) return;
+    if (file.size > 400 * 1024) { out.textContent = 'Файл больше 400 КБ — возьмите фрагмент поменьше.'; return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = String(reader.result || '');
+      var summary = summarize(text);
+      out.textContent = 'Файл «' + file.name + '» (' + Math.max(1, Math.round(file.size / 1024)) + ' КБ). ' + summary;
+      var chat = { id: uid(), title: 'Файл: ' + file.name.slice(0, 22), messages: [] };
+      chat.messages.push({ role: 'user', text: 'Разбери файл «' + file.name + '» и сделай выжимку.' });
+      chat.messages.push({ role: 'assistant', text: 'Файл «' + file.name + '», ' + text.length + ' символов.\n\n' + summary, meta: 'Офлайн-ядро · файл прочитан локально' });
+      state.chats.unshift(chat);
+      state.activeChatId = chat.id;
+      saveState();
+      renderChatList();
+      renderMessages();
+      toast('Файл разобран, результат открыт в чате');
+    };
+    reader.onerror = function(){ out.textContent = 'Не удалось прочитать файл.'; };
+    reader.readAsText(file);
+  }
+
+  /* ============ Служебные обработчики ============ */
+  function autosize(){
+    var ta = $('chatInput');
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(160, Math.max(46, ta.scrollHeight)) + 'px';
+  }
+
+  function closeSidebar(){ $('sidebar').classList.remove('open'); }
+
+  function renderAll(){
+    renderChatList();
+    renderMessages();
+    renderEngineNote();
+    renderPlan();
+    renderSkills();
+    renderAgentTasks();
+  }
+
+  /* ============ События ============ */
+  $('openAppBtn').addEventListener('click', function(){ openApp('chat'); });
+  $('heroOpenBtn').addEventListener('click', function(){ openApp('chat'); });
+  if ($('pricingOpenBtn')) $('pricingOpenBtn').addEventListener('click', function(){ openApp('chat'); });
+  $('backHomeBtn').addEventListener('click', function(){ location.hash = ''; showLanding(); window.scrollTo(0, 0); });
+  $('brandLink').addEventListener('click', function(e){ e.preventDefault(); location.hash = ''; showLanding(); window.scrollTo(0, 0); });
+
+  document.querySelectorAll('[data-landing-link]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) !== '#') return;
+      e.preventDefault();
+      if (!$('view-landing').hidden) {
+        var el = document.getElementById(href.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        location.hash = '';
+        showLanding();
+        var el2 = document.getElementById(href.slice(1));
+        if (el2) setTimeout(function(){ el2.scrollIntoView({ block: 'start' }); }, 30);
+      }
+    });
+  });
+
+  $('chatForm').addEventListener('submit', function(e){ e.preventDefault(); sendMessage(); });
+  $('chatInput').addEventListener('input', autosize);
+  $('chatInput').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+  $('newChatBtn').addEventListener('click', function(){
+    var c = { id: uid(), title: 'Новый чат', messages: [] };
+    state.chats.unshift(c);
+    state.activeChatId = c.id;
+    saveState();
+    selectTab('chat');
+    renderChatList();
+    renderMessages();
+    closeSidebar();
+    $('chatInput').focus();
+  });
+  $('menuBtn').addEventListener('click', function(){ $('sidebar').classList.add('open'); });
+  $('closeSidebarBtn').addEventListener('click', closeSidebar);
+
+  if ($('onlineToggleBtn')) $('onlineToggleBtn').addEventListener('click', toggleOnline);
+
+  $('switchProBtn').addEventListener('click', function(){ setPlan('pro'); });
+  $('switchFreeBtn').addEventListener('click', function(){ setPlan('free'); });
+  $('codeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    activateCode($('codeInput').value);
+  });
+  document.querySelectorAll('[data-choose-plan]').forEach(function(b){
+    b.addEventListener('click', function(){
+      setPlan(b.getAttribute('data-choose-plan'));
+      openApp('chat');
+    });
+  });
+
+  $('settingsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    state.online = $('setOnline').checked;
+    saveState();
+    renderEngineNote();
+    toast('Настройки сохранены');
+  });
+  $('clearChatsBtn').addEventListener('click', function(){
+    state.chats = [];
+    state.activeChatId = null;
+    saveState();
+    renderAll();
+    toast('Все диалоги очищены');
+  });
+  $('resetAllBtn').addEventListener('click', function(){
+    state = defaultState();
+    saveState();
+    renderAll();
+    selectTab('chat');
+    toast('Приложение сброшено');
+  });
+
+  $('pcFile').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    analyzeFile(file);
+    e.target.value = '';
+  });
+
+  /* ============ Установка (PWA) ============ */
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  $('installBtn').addEventListener('click', function(){
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(){ deferredPrompt = null; });
+    } else {
+      toast('Откройте страницу по http(s) в Chrome или Edge и выберите «Установить приложение» в меню браузера.');
+    }
+  });
+  $('iosHintBtn').addEventListener('click', function(){
+    toast('Safari: «Поделиться» → «На экран „Домой“». Приложение откроется в полноэкранном режиме.');
+  });
+  $('downloadZipBtn').addEventListener('click', function(){
+    toast('Архив orbita-ai-app.zip начнёт скачиваться. Распакуйте его или запустите установщик.');
+  });
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+
+  /* ============ Старт ============ */
+  loadState();
+  renderAll();
+  route();
+})();
+</script>
+</body>
+</html>
